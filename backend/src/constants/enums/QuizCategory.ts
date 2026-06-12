@@ -1,0 +1,6 @@
+export enum QuizCategory {
+  SCIENCE = "SCIENCE",
+  MATH = "MATH",
+  HISTORY = "HISTORY",
+  GENERAL_KNOWLEDGE = "GENERAL_KNOWLEDGE",
+}
