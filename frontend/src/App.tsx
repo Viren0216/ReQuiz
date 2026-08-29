@@ -28,7 +28,7 @@ function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Router>
+        <Router basename="/ReQuiz">
           <div className="flex flex-col min-h-screen bg-background text-text">
             <main className="flex-grow">
               <Routes>
