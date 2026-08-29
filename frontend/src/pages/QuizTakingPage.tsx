@@ -23,12 +23,9 @@ export function QuizTakingPage() {
     questions,
     currentQuestionIndex,
     answers,
-    timeLimitSeconds,
-    timeRemainingSeconds,
     startQuiz,
     setCurrentQuestionIndex,
     setAnswer,
-    submitQuiz: submitQuizToStore,
     resetQuiz,
   } = useQuizTakingStore()
 

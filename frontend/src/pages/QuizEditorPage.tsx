@@ -10,7 +10,8 @@ import { Badge } from '@/components/ui/badge';
 import { useQuiz, useCategories, useCreateQuiz, useUpdateQuiz } from '@/hooks/use-quizzes';
 import { ArrowLeft, Plus, Trash2, Save } from 'lucide-react';
 import { toast } from 'sonner';
-import type { CreateQuizDto, UpdateQuizDto, QuizDifficulty, QuestionType, OptionDto, QuestionDto } from '@/types';
+import { QuizDifficulty, QuestionType } from '@/types';
+import type { CreateQuizDto, UpdateQuizDto, OptionDto, QuestionDto } from '@/types';
 
 const getDefaultOptions = (type: QuestionType): OptionDto[] => {
   if (type === 'TRUE_FALSE') {
@@ -27,11 +28,11 @@ const getDefaultOptions = (type: QuestionType): OptionDto[] => {
   ];
 };
 
-const defaultQuestion = (index: number): QuestionDto => ({
+const defaultQuestion = (): QuestionDto => ({
   questionText: '',
-  questionType: 'SINGLE_CHOICE',
+  questionType: QuestionType.SINGLE_CHOICE,
   points: 1,
-  options: getDefaultOptions('SINGLE_CHOICE'),
+  options: getDefaultOptions(QuestionType.SINGLE_CHOICE),
 });
 
 export function QuizEditorPage() {
@@ -49,9 +50,9 @@ export function QuizEditorPage() {
     title: '',
     description: '',
     categoryId: 0,
-    difficulty: 'MEDIUM',
+    difficulty: QuizDifficulty.MEDIUM,
     timeLimitMinutes: 5,
-    questions: [defaultQuestion(0)],
+        questions: [defaultQuestion()],
   });
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export function QuizEditorPage() {
         questions: quiz.questions.map(q => ({
           questionText: q.questionText,
           questionType: q.questionType,
-          questionImage: q.questionImage,
+          questionImage: q.questionImage ?? undefined,
           points: q.points,
           options: q.options.map(o => ({
             optionText: o.optionText,
@@ -127,7 +128,7 @@ export function QuizEditorPage() {
   const addQuestion = () => {
     setQuizData(prev => ({
       ...prev,
-      questions: [...prev.questions, defaultQuestion(prev.questions.length)],
+      questions: [...prev.questions, defaultQuestion()],
     }));
   };
 

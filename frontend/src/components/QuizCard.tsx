@@ -1,8 +1,8 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import type { QuizResponse, Category } from '@/types';
-import { Clock, BookOpen } from 'lucide-react';
+import type { QuizResponse } from '@/types';
+import { Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface QuizCardProps {

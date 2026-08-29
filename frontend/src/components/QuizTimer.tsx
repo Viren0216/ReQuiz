@@ -9,8 +9,7 @@ interface QuizTimerProps {
 export function QuizTimer({ onTimeUp }: QuizTimerProps) {
   const timeRemainingSeconds = useQuizTakingStore((s) => s.timeRemainingSeconds)
   const isTimerRunning = useQuizTakingStore((s) => s.isTimerRunning)
-  const setTimeRemaining = useQuizTakingStore((s) => s.setTimeRemaining)
-  const setIsTimerRunning = useQuizTakingStore((s) => s.setIsTimerRunning)
+
   const onTimeUpRef = useRef(onTimeUp)
   onTimeUpRef.current = onTimeUp
 

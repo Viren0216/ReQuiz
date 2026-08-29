@@ -1,12 +1,11 @@
-import { useParams, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { FullscreenLayout } from '@/components/FullscreenLayout'
-import { ArrowLeft, Trophy, CheckCircle, XCircle } from 'lucide-react'
+import { ArrowLeft, Trophy, CheckCircle } from 'lucide-react'
 import type { SubmitQuizResponse } from '@/types'
 
 export function ResultsPage() {
-  const { quizId } = useParams<{ quizId: string }>()
   const location = useLocation()
   const navigate = useNavigate()
   const result = location.state?.result as SubmitQuizResponse | undefined
